@@ -1,0 +1,4 @@
+# Enable L2 SAW AVS after boot completes so OSM CPU frequency scaling works
+# without risking hangs during early boot.
+on property:sys.boot_completed=1
+    write /sys/module/clk_cpu_osm_630/parameters/l2_saw_avs 1

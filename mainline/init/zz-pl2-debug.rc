@@ -1,0 +1,16 @@
+# Bring-up debugging helpers (TARGET_PL2_KERNEL_DEBUG := true).
+on early-init
+    setprop ro.logd.kernel true
+    setprop persist.logd.size 16M
+
+on post-fs-data
+    write /proc/sys/kernel/sysrq 1
+    write /proc/sys/kernel/hung_task_timeout_secs 30
+    start zzpl2logcat
+
+# Bounded, rotated logcat to /data so logs survive resets without filling /data.
+service zzpl2logcat /system/bin/logcat -b all -v threadtime -v monotonic -r 4096 -n 2 -f /data/pl2-logcat.txt
+    user root
+    group root system log
+    disabled
+    oneshot

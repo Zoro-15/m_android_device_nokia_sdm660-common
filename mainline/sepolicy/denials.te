@@ -1,0 +1,8 @@
+# Minimal Linux 6.18 SELinux additions verified against existing policy types.
+
+# Allow kernel firmware loader to read vendor/modem firmware files.
+allow kernel { firmware_file vendor_file }:system firmware_load;
+allow kernel { firmware_file vendor_file }:file { open read getattr };
+
+# init chmods KGSL force_clk_on after boot complete (see init.target.rc).
+allow init sysfs_kgsl:file setattr;

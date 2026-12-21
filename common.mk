@@ -6,6 +6,11 @@
 # Add common definitions for Qualcomm
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
+# Mainline (Linux 6.18) bring-up and debug configuration
+ifeq ($(TARGET_KERNEL_MAINLINE),true)
+$(call inherit-product, device/nokia/sdm660-common/mainline/mainline.mk)
+endif
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -86,8 +91,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
 
-# DebugFS
+# DebugFS (left unrestricted when TARGET_KERNEL_MAINLINE is active)
+ifneq ($(TARGET_KERNEL_MAINLINE),true)
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
+endif
 
 # Display
 PRODUCT_PACKAGES += \

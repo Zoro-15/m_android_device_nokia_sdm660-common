@@ -1,0 +1,5 @@
+# Feed the hardware watchdog from userspace if /dev/watchdog is exposed.
+# oneshot: exits cleanly if a kernel build disables the watchdog device.
+service watchdogd /system/bin/watchdogd 10 20
+    class core
+    oneshot
