@@ -23,7 +23,9 @@ BOARD_MKBOOTIMG_ARGS += \
 
 # Match staging/main kernel CI cmdline; qrtr.userspace_ns=1 is required so
 # userspace qrtr-ns can bind QRTR_PORT_CTRL instead of hitting EADDRINUSE.
-BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom androidboot.force_normal_boot=1
+# Do NOT hardcode androidboot.force_normal_boot=1 here: staging/main 09e3ac67c
+# appends it dynamically from skip_initramfs so recovery-as-boot still works.
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/c0c4000.sdhci
 BOARD_KERNEL_CMDLINE += androidboot.super_partition=system
 BOARD_KERNEL_CMDLINE += androidboot.usbcontroller=a800000.dwc3
