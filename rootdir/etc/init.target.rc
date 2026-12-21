@@ -89,12 +89,22 @@ on property:sys.boot_completed=1
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
 
-    # Setup cpusets
+    # Re-apply force_clk_on write bit in case KGSL reset it during boot
+    chmod 0664 /sys/class/kgsl/kgsl-3d0/force_clk_on
+
+    # Setup cpusets (SDM630 topology: 0-3 Big 2.2GHz, 4-7 Little 1.8GHz).
+    # Keep Big cores 0-1 in system-background for SurfaceFlinger/RenderEngine/HWC.
     write /dev/cpuset/top-app/cpus 0-7
-    write /dev/cpuset/foreground/cpus 0-5,7
-    write /dev/cpuset/background/cpus 2-5
-    write /dev/cpuset/system-background/cpus 0-2
-    write /dev/cpuset/restricted/cpus 2-5
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/background/cpus 4-7
+    write /dev/cpuset/system-background/cpus 0-1,4-7
+    write /dev/cpuset/restricted/cpus 4-7
+
+    # Match staging/main pl2_diag_init uclamp, swappiness, and schedutil tuning
+    write /dev/cpuctl/top-app/cpu.uclamp.min 15
+    write /dev/cpuctl/foreground/cpu.uclamp.min 5
+    write /proc/sys/vm/swappiness 30
+    write /sys/devices/system/cpu/cpufreq/schedutil/rate_limit_us 1000
 
     # Optimize vfs cache pressure
     write /proc/sys/vm/vfs_cache_pressure 40

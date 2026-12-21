@@ -200,3 +200,8 @@ ro.boot.wificountrycode=US
 
 # Zygote
 zygote.critical_window.minute=10
+
+# ZRAM (managed by AOSP mmd instead of legacy fstab swapon_all)
+mmd.zram.enabled=true
+mmd.zram.size=50%
+mmd.zram.comp_algorithm=lz4
