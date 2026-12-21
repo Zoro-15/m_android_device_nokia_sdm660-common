@@ -11,8 +11,9 @@ TARGET_PL2_KERNEL_DEBUG ?= true
 # Keep TARGET_KERNEL_SOURCE set so generated_kernel_headers still resolves.
 TARGET_KERNEL_SOURCE := kernel/nokia/sdm630-mainline
 TARGET_KERNEL_CONFIG := sdm660_defconfig
-BOARD_KERNEL_IMAGE_NAME := Image.gz
+BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_CLANG_AUTOFDO_PROFILE := none
+TARGET_FORCE_PREBUILT_KERNEL ?= true
 
 # Nokia LK (aboot) requires Boot Header v0 and caps Image.gz-dtb at ~16 MiB
 # (kernel_offset 0x8000 -> ramdisk_offset 0x01000000).
