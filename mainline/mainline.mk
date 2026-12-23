@@ -15,11 +15,3 @@ PRODUCT_PACKAGES_DEBUG += \
     tinyplay \
     tinycap
 endif
-
-# Enable L2 SAW AVS after boot completes (matches staging/main clk_cpu_osm_630).
-PRODUCT_COPY_FILES += \
-    $(MAINLINE_PATH)/init/zz-ack-saw.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-saw.rc
-
-# Feed the hardware watchdog from userspace (matches CONFIG_QCOM_WDT=y).
-PRODUCT_COPY_FILES += \
-    $(MAINLINE_PATH)/init/zz-ack-watchdog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-watchdog.rc
