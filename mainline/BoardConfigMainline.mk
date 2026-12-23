@@ -8,9 +8,11 @@ ifeq ($(TARGET_KERNEL_MAINLINE),true)
 TARGET_PL2_PERMISSIVE ?= true
 TARGET_PL2_KERNEL_DEBUG ?= true
 
-# Keep TARGET_KERNEL_SOURCE set so generated_kernel_headers still resolves.
-TARGET_KERNEL_SOURCE := kernel/nokia/sdm630-mainline
-TARGET_KERNEL_CONFIG := sdm660_defconfig
+# Keep BoardConfigCommon's TARGET_KERNEL_SOURCE (kernel/nokia/sdm660) and
+# TARGET_KERNEL_CONFIG for generated_kernel_headers so 4.19 CAF userspace HALs
+# (bootctrl, camera, display) get compatible UAPI headers (scsi/ufs/ioctl.h,
+# CONFIG_64BIT-guarded asm/sigcontext.h, matching msmb_isp.h/videodev2.h).
+# The shipped boot.img still uses the prebuilt 6.18 Image.gz-dtb.
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_CLANG_AUTOFDO_PROFILE := none
 TARGET_FORCE_PREBUILT_KERNEL ?= true
