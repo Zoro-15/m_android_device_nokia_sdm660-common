@@ -392,7 +392,9 @@ on post-fs-data
     # QCRIL
     start vendor.qcrild
     start vendor.qcrild2
-    start vendor.dataqti
+    # Disabled: vendor.dataqti (/system/vendor/bin/qti) crash-loops every 10 s
+    # (qti_rmnet_ph_init: missing USB peripheral device node, errno 2).
+    # start vendor.dataqti
     start vendor.dataadpl
 
     # folder for ssrdumps
